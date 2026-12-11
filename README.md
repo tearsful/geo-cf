@@ -15,9 +15,21 @@
 - `all_cn_ipv6.txt`
 - `cloudflare-cidr.txt`，来自 Cloudflare IPs API
 
-GitHub Release 还会单独附带 `cn_ip_cidr.rsc`（MikroTik 导入脚本，不包含在 `geo.zip` 内）与 `ruleset.zip`（mihomo `ruleProviderEntries` 全量规则集 + `geoip.metadb`）。
+GitHub Release 还会单独附带 `cn_ip_cidr.rsc`（MikroTik 导入脚本，不包含在 `geo.zip` 内）与 `ruleset.zip`（mihomo `ruleProviderEntries` 全量规则集 + `geoip.metadb` + 额外去广告规则 `adblockmihomo.mrs`）。
 
 打包产物为 `geo.zip` / `ruleset.zip`，会作为 Release 资产上传到本仓库（`geo-cf`）。
+
+### `ruleset.zip` 内容
+
+下载均为**直连**原始地址（不使用 gh-proxy）。压缩包结构：
+
+| 路径 | 说明 |
+|------|------|
+| `ruleset/*.mrs`、`ruleset/*.yaml` | 与 mihomo `internal/config/ruleset.go` 中 `ruleProviderEntries` 一致的规则集 |
+| `ruleset/adblockmihomo.mrs` | 额外下载：[217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) `dist` 分支的 `adblockmihomo.mrs` |
+| `geoip.metadb` | MetaCubeX `meta-rules-dat` release 分支 |
+
+工作流会校验文件数量（至少 40 个）以及 `geoip.metadb`、`adblockmihomo.mrs` 非空。
 
 另会将 `mikrotik_cn_ipv4.txt`、`mikrotik_cn_ipv6.txt` 同步到公共仓库 [tearsful/geo](https://github.com/tearsful/geo) 的 **`latest` Release**（不存在则创建；每次覆盖同名资产；并删除该仓库内除 `latest` 外的其它 Release，只保留一份）。
 
