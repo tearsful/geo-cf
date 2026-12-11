@@ -338,13 +338,15 @@ jobs:
           ruleset/category-ntp.mrs|https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ntp.mrs
           ruleset/geosite-anthropic.mrs|https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/anthropic.mrs
           ruleset/AS399358.mrs|https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/asn/AS399358.mrs
+          ruleset/adblockmihomo.mrs|https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.mrs
           ../geoip.metadb|https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb
           EOF
 
           file_count="$(find "$STAGE" -type f | wc -l | tr -d ' ')"
           echo "Downloaded ${file_count} ruleset files"
-          test "$file_count" -ge 39
+          test "$file_count" -ge 40
           test -s "$STAGE/geoip.metadb"
+          test -s "$STAGE/ruleset/adblockmihomo.mrs"
           (cd "$STAGE" && zip -r /tmp/ruleset.zip .)
           test -s /tmp/ruleset.zip
           ls -lh /tmp/ruleset.zip
